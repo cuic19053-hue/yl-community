@@ -606,6 +606,7 @@ function caseTop(x,index) {
         <span class="sr-only" id="clock-announcement" role="status" aria-live="polite" aria-atomic="true"></span>`:''}
       <div class="owner-line"><span>${h(role)}</span>
         <span>${active?friendlyDate(x.due)+' 截止':s?'已等 '+s.minutes+' 分钟':x.type===C.normal?'正常巡查':'复查通过'}</span></div>
+      ${active?button('pauseCheck','核对暂停时长','','link',x.id):''}
     </div>
   </section>`;
 }
@@ -1734,6 +1735,13 @@ const actions = {
     filter.focus=''; filter.state=v; pageNo=1;
     renderTable();
     if ($('#ledger').getBoundingClientRect().top>innerHeight*.45) $('#ledger').scrollIntoView({block:'start'});
+  },
+  pauseCheck:id=>{
+    const x=C.caseRows(db).find(r=>r.id===id&&r.state==='整改中');
+    if(!x)return;
+    const {start}=C.deadlineInfo(x,db.now);
+    window.ylOpenTrial({elapsed:db.now-start,limit:x.due-start,pauses:'-'},
+      x.id+' · 本轮指派 '+C.fmt(start)+' 至演示时钟 '+C.fmt(db.now)+'。仅按本轮整改时限。默认不扣暂停，有审批时按起算分钟填入，如 20-50,40-60。');
   },
   late:()=>focusTable({focus:'整改已逾期'}),
   'duty-filter':focus=>setFilters({focus}), alarm:()=>setFilters({focus:'待核实'}), yesterday:()=>moveDay(-1),tomorrow:()=>moveDay(1),
