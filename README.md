@@ -2,6 +2,18 @@
 
 [永联黑客松 · 19 项目录](https://github.com/cuic19053-hue/yonglian-ai-hackathon#projects) · [启动与演示](启动说明.md)
 
+## 演示视频
+
+**[▶ 观看演示 · 01:18](https://raw.githubusercontent.com/cuic19053-hue/yl-community/main/media/demo.mp4)**　两次暂停十分钟，能扣二十吗？
+
+[![点击观看 09 社区巡查与工单 的演示视频](media/cover.jpg)](https://raw.githubusercontent.com/cuic19053-hue/yl-community/main/media/demo.mp4)
+
+00:00 查看时限　·　00:29 合并暂停　·　00:52 核对生效
+
+1080p · 中文合成旁白与字幕 · 合成业务样例　[视频文件](https://github.com/cuic19053-hue/yl-community/blob/main/media/demo.mp4) · [SRT 字幕](media/demo.zh-CN.srt)
+
+## 动手试算
+
 **09 · 两次暂停，逾期少算多久**　打开项目后按 Alt + T。将第二段暂停从 40-60 改成 50-70。
 
 合成样例核对　最初两段合计写了 50 分钟，实际只扣 40 分钟，逾期 10 分钟。改后刚好到期。试算可导出并在本机复算，不改写业务单据。
